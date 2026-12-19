@@ -1,0 +1,106 @@
+{
+  "name": "L = {aaaa}: needs n−2 = 4 splitting rounds",
+  "expected": {
+    "status": "already_minimal",
+    "minimal_states": 6,
+    "removed_unreachable": [],
+    "partition": [
+      [
+        "q0"
+      ],
+      [
+        "q1"
+      ],
+      [
+        "q2"
+      ],
+      [
+        "q3"
+      ],
+      [
+        "q4"
+      ],
+      [
+        "q5"
+      ]
+    ],
+    "rounds": 5
+  },
+  "alphabet": [
+    "a"
+  ],
+  "states": [
+    {
+      "id": "q0",
+      "label": "q0"
+    },
+    {
+      "id": "q1",
+      "label": "q1"
+    },
+    {
+      "id": "q2",
+      "label": "q2"
+    },
+    {
+      "id": "q3",
+      "label": "q3"
+    },
+    {
+      "id": "q4",
+      "label": "q4"
+    },
+    {
+      "id": "q5",
+      "label": "q5"
+    }
+  ],
+  "start": "q0",
+  "finals": [
+    "q4"
+  ],
+  "transitions": [
+    {
+      "from": "q0",
+      "to": "q1",
+      "symbols": [
+        "a"
+      ]
+    },
+    {
+      "from": "q1",
+      "to": "q2",
+      "symbols": [
+        "a"
+      ]
+    },
+    {
+      "from": "q2",
+      "to": "q3",
+      "symbols": [
+        "a"
+      ]
+    },
+    {
+      "from": "q3",
+      "to": "q4",
+      "symbols": [
+        "a"
+      ]
+    },
+    {
+      "from": "q4",
+      "to": "q5",
+      "symbols": [
+        "a"
+      ]
+    },
+    {
+      "from": "q5",
+      "to": "q5",
+      "symbols": [
+        "a"
+      ]
+    }
+  ]
+}

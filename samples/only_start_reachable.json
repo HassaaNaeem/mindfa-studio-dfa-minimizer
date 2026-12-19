@@ -1,0 +1,70 @@
+{
+  "name": "Only the start state is reachable",
+  "expected": {
+    "status": "minimal_after_unreachable_removal",
+    "minimal_states": 1,
+    "removed_unreachable": [
+      "q1",
+      "q2"
+    ],
+    "partition": [
+      [
+        "q0"
+      ]
+    ]
+  },
+  "alphabet": [
+    "a",
+    "b"
+  ],
+  "states": [
+    {
+      "id": "q0",
+      "label": "q0"
+    },
+    {
+      "id": "q1",
+      "label": "q1"
+    },
+    {
+      "id": "q2",
+      "label": "q2"
+    }
+  ],
+  "start": "q0",
+  "finals": [
+    "q1"
+  ],
+  "transitions": [
+    {
+      "from": "q0",
+      "to": "q0",
+      "symbols": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "from": "q1",
+      "to": "q0",
+      "symbols": [
+        "a"
+      ]
+    },
+    {
+      "from": "q1",
+      "to": "q2",
+      "symbols": [
+        "b"
+      ]
+    },
+    {
+      "from": "q2",
+      "to": "q1",
+      "symbols": [
+        "a",
+        "b"
+      ]
+    }
+  ]
+}

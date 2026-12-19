@@ -1,0 +1,185 @@
+{
+  "name": "Hopcroft–Ullman textbook example (D is unreachable)",
+  "expected": {
+    "status": "reduced",
+    "minimal_states": 5,
+    "removed_unreachable": [
+      "D"
+    ],
+    "partition": [
+      [
+        "A",
+        "E"
+      ],
+      [
+        "B",
+        "H"
+      ],
+      [
+        "C"
+      ],
+      [
+        "F"
+      ],
+      [
+        "G"
+      ]
+    ]
+  },
+  "alphabet": [
+    "0",
+    "1"
+  ],
+  "states": [
+    {
+      "id": "A",
+      "label": "A"
+    },
+    {
+      "id": "B",
+      "label": "B"
+    },
+    {
+      "id": "C",
+      "label": "C"
+    },
+    {
+      "id": "D",
+      "label": "D"
+    },
+    {
+      "id": "E",
+      "label": "E"
+    },
+    {
+      "id": "F",
+      "label": "F"
+    },
+    {
+      "id": "G",
+      "label": "G"
+    },
+    {
+      "id": "H",
+      "label": "H"
+    }
+  ],
+  "start": "A",
+  "finals": [
+    "C"
+  ],
+  "transitions": [
+    {
+      "from": "A",
+      "to": "B",
+      "symbols": [
+        "0"
+      ]
+    },
+    {
+      "from": "A",
+      "to": "F",
+      "symbols": [
+        "1"
+      ]
+    },
+    {
+      "from": "B",
+      "to": "G",
+      "symbols": [
+        "0"
+      ]
+    },
+    {
+      "from": "B",
+      "to": "C",
+      "symbols": [
+        "1"
+      ]
+    },
+    {
+      "from": "C",
+      "to": "A",
+      "symbols": [
+        "0"
+      ]
+    },
+    {
+      "from": "C",
+      "to": "C",
+      "symbols": [
+        "1"
+      ]
+    },
+    {
+      "from": "D",
+      "to": "C",
+      "symbols": [
+        "0"
+      ]
+    },
+    {
+      "from": "D",
+      "to": "G",
+      "symbols": [
+        "1"
+      ]
+    },
+    {
+      "from": "E",
+      "to": "H",
+      "symbols": [
+        "0"
+      ]
+    },
+    {
+      "from": "E",
+      "to": "F",
+      "symbols": [
+        "1"
+      ]
+    },
+    {
+      "from": "F",
+      "to": "C",
+      "symbols": [
+        "0"
+      ]
+    },
+    {
+      "from": "F",
+      "to": "G",
+      "symbols": [
+        "1"
+      ]
+    },
+    {
+      "from": "G",
+      "to": "G",
+      "symbols": [
+        "0"
+      ]
+    },
+    {
+      "from": "G",
+      "to": "E",
+      "symbols": [
+        "1"
+      ]
+    },
+    {
+      "from": "H",
+      "to": "G",
+      "symbols": [
+        "0"
+      ]
+    },
+    {
+      "from": "H",
+      "to": "C",
+      "symbols": [
+        "1"
+      ]
+    }
+  ]
+}

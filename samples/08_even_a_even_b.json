@@ -1,0 +1,72 @@
+{
+  "name": "Medium · Even number of a's and even number of b's (already minimal)",
+  "expected": {
+    "status": "already_minimal",
+    "minimal_states": 4,
+    "removed_unreachable": [],
+    "partition": [["q0"], ["q1"], ["q2"], ["q3"]]
+  },
+  "alphabet": ["a", "b"],
+  "states": [
+    {
+      "id": "q0",
+      "label": "q0"
+    },
+    {
+      "id": "q1",
+      "label": "q1"
+    },
+    {
+      "id": "q2",
+      "label": "q2"
+    },
+    {
+      "id": "q3",
+      "label": "q3"
+    }
+  ],
+  "start": "q0",
+  "finals": ["q0"],
+  "transitions": [
+    {
+      "from": "q0",
+      "to": "q1",
+      "symbols": ["a"]
+    },
+    {
+      "from": "q0",
+      "to": "q2",
+      "symbols": ["b"]
+    },
+    {
+      "from": "q1",
+      "to": "q0",
+      "symbols": ["a"]
+    },
+    {
+      "from": "q1",
+      "to": "q3",
+      "symbols": ["b"]
+    },
+    {
+      "from": "q2",
+      "to": "q3",
+      "symbols": ["a"]
+    },
+    {
+      "from": "q2",
+      "to": "q0",
+      "symbols": ["b"]
+    },
+    {
+      "from": "q3",
+      "to": "q2",
+      "symbols": ["a"]
+    },
+    {
+      "from": "q3",
+      "to": "q1",
+      "symbols": ["b"]
+    }
+  ]
+}

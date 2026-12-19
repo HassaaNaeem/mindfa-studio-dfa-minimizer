@@ -1,0 +1,5 @@
+# OPTIONAL: better handwriting recognition for image upload.
+# EasyOCR pulls in PyTorch (over 1 GB download).
+# If it isn't installed, the app automatically uses Tesseract instead.
+# Install with:  pip install -r requirements-ocr.txt
+easyocr>=1.7

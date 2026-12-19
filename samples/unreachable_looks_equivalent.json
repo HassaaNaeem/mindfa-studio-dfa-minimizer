@@ -1,0 +1,52 @@
+{
+  "name": "Unreachable state that looks equivalent (must be removed, not merged)",
+  "expected": {
+    "status": "minimal_after_unreachable_removal",
+    "minimal_states": 1,
+    "removed_unreachable": [
+      "q1"
+    ],
+    "partition": [
+      [
+        "q0"
+      ]
+    ]
+  },
+  "alphabet": [
+    "a",
+    "b"
+  ],
+  "states": [
+    {
+      "id": "q0",
+      "label": "q0"
+    },
+    {
+      "id": "q1",
+      "label": "q1"
+    }
+  ],
+  "start": "q0",
+  "finals": [
+    "q0",
+    "q1"
+  ],
+  "transitions": [
+    {
+      "from": "q0",
+      "to": "q0",
+      "symbols": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "from": "q1",
+      "to": "q1",
+      "symbols": [
+        "a",
+        "b"
+      ]
+    }
+  ]
+}

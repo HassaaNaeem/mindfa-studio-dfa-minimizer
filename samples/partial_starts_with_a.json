@@ -1,0 +1,47 @@
+{
+  "name": "Strings starting with 'a' (partial: δ(q0, b) missing)",
+  "expected": {
+    "invalid_codes": [
+      "E08"
+    ],
+    "after_trap": {
+      "status": "minimal_except_trap",
+      "minimal_states": 3
+    }
+  },
+  "alphabet": [
+    "a",
+    "b"
+  ],
+  "states": [
+    {
+      "id": "q0",
+      "label": "q0"
+    },
+    {
+      "id": "q1",
+      "label": "q1"
+    }
+  ],
+  "start": "q0",
+  "finals": [
+    "q1"
+  ],
+  "transitions": [
+    {
+      "from": "q0",
+      "to": "q1",
+      "symbols": [
+        "a"
+      ]
+    },
+    {
+      "from": "q1",
+      "to": "q1",
+      "symbols": [
+        "a",
+        "b"
+      ]
+    }
+  ]
+}

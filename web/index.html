@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MinDFA Studio · DFA Minimization, Step by Step</title>
+    <link rel="icon" href="assets/logo.svg" type="image/svg+xml" />
+
+    <!-- Inter font (free, Google Fonts). Falls back to system fonts when offline. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="css/theme.css" />
+    <link rel="stylesheet" href="css/app.css" />
+    <link rel="stylesheet" href="css/editor.css" />
+    <link rel="stylesheet" href="css/player.css" />
+    <link rel="stylesheet" href="css/result.css" />
+
+    <!-- Libraries (free). Local copies in web/vendor/ are used first (works offline); see web/vendor/README.md. -->
+    <script src="vendor/cytoscape.min.js"></script>
+    <script>
+      window.cytoscape ||
+        document.write(
+          '<script src="https://cdn.jsdelivr.net/npm/cytoscape@3.34.1/dist/cytoscape.min.js"><\/script>',
+        );
+    </script>
+    <script src="vendor/gsap.min.js"></script>
+    <script>
+      window.gsap ||
+        document.write(
+          '<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"><\/script>',
+        );
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="topbar">
+      <div class="brand">
+        <img class="brand-mark" src="assets/logo.svg" alt="" />
+        <span>Min<b>DFA</b> Studio</span>
+      </div>
+
+      <nav aria-label="Stages">
+        <ol class="stepper">
+          <li>
+            <button class="step-btn" data-stage="input" aria-current="step">
+              <span class="dot">1</span><span class="label">Input</span>
+            </button>
+          </li>
+          <li>
+            <button class="step-btn" data-stage="edit">
+              <span class="dot">2</span
+              ><span class="label">Edit &amp; Validate</span>
+            </button>
+          </li>
+          <li>
+            <button
+              class="step-btn"
+              data-stage="minimize"
+              disabled
+              title="Available once the DFA is valid"
+            >
+              <span class="dot">3</span><span class="label">Minimize</span>
+            </button>
+          </li>
+          <li>
+            <button
+              class="step-btn"
+              data-stage="result"
+              disabled
+              title="Available after minimization"
+            >
+              <span class="dot">4</span><span class="label">Result</span>
+            </button>
+          </li>
+        </ol>
+      </nav>
+
+      <div class="topbar-tools">
+        <button
+          class="icon-btn tb-btn"
+          id="btn-present"
+          aria-pressed="false"
+          title="Presentation mode: larger text for projectors"
+        >
+          Aa
+        </button>
+        <button
+          class="icon-btn tb-btn"
+          id="btn-help"
+          title="Keyboard shortcuts (?)"
+          aria-label="Keyboard shortcuts"
+        >
+          ?
+        </button>
+      </div>
+      <div id="server-status" class="server-status" role="status">
+        Connecting…
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <!-- ================= Stage 1: Input ================= -->
+      <section id="stage-input" class="stage active" aria-label="Input">
+        <div class="hero">
+          <div>
+            <span class="eyebrow">Theory of Automata · Visualized</span>
+            <h1>
+              Watch a DFA shrink to its <em>minimal form</em>, one step at a
+              time.
+            </h1>
+            <p class="lead">
+              Draw, type or upload a DFA. MinDFA Studio checks it, then animates
+              every step of minimization and explains why states can be merged.
+            </p>
+            <div class="hero-actions">
+              <button class="btn btn-primary" data-start="draw">
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                >
+                  <path d="M12 5v14M5 12h14" />
+                </svg>
+                Start a new DFA
+              </button>
+              <button class="btn btn-ghost" data-open-samples>
+                Try a sample
+              </button>
+              <button class="btn btn-ghost" id="btn-continue" hidden>
+                Continue your DFA →
+              </button>
+            </div>
+          </div>
+
+          <div class="panel demo" id="demo">
+            <div class="demo-head">
+              <span class="demo-title">Live preview</span>
+              <button class="demo-replay" data-demo-replay>↻ Replay</button>
+            </div>
+            <div data-demo-svg></div>
+            <div class="demo-steps" data-demo-steps></div>
+            <div class="demo-caption" aria-live="polite">
+              <strong data-demo-title></strong>
+              <span data-demo-text></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-head">
+          <h2>Choose how to enter your DFA</h2>
+          <p>
+            Every method opens the same editor, so you can review and fix
+            anything.
+          </p>
+        </div>
+        <div class="cards">
+          <button class="panel card" data-start="draw">
+            <div class="card-icon">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              >
+                <circle cx="6" cy="12" r="3.5" />
+                <circle cx="18" cy="12" r="3.5" />
+                <circle cx="18" cy="12" r="1.6" />
+                <path d="M9.5 12h4.5" />
+              </svg>
+            </div>
+            <h3>Draw from scratch</h3>
+            <p>Place states and drag to connect them on the canvas.</p>
+          </button>
+          <button class="panel card" data-start="table">
+            <div class="card-icon">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              >
+                <rect x="3" y="4" width="18" height="16" rx="2" />
+                <path d="M3 10h18M9 4v16" />
+              </svg>
+            </div>
+            <h3>Transition table</h3>
+            <p>Type states, symbols and targets in a grid.</p>
+          </button>
+          <button class="panel card" data-upload>
+            <div class="card-icon">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              >
+                <rect x="3" y="5" width="18" height="14" rx="2" />
+                <circle cx="12" cy="12" r="3.2" />
+                <path d="M8 5l1.5-2h5L16 5" />
+              </svg>
+            </div>
+            <h3>Upload a photo</h3>
+            <p>Snap a hand-drawn DFA and correct the draft.</p>
+          </button>
+          <button class="panel card" data-open-samples>
+            <div class="card-icon">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              >
+                <path d="M4 6h16M4 12h16M4 18h10" />
+              </svg>
+            </div>
+            <h3>Sample or JSON</h3>
+            <p>Load a ready-made textbook example.</p>
+          </button>
+        </div>
+
+        <div class="section-head">
+          <h2>How minimization works</h2>
+          <p>The same four ideas the player animates.</p>
+        </div>
+        <div class="how">
+          <div class="panel how-step">
+            <span class="how-num" style="background: var(--block-h)">1</span>
+            <h3>Remove unreachable</h3>
+            <p>
+              States with no path from the start state can't change the
+              language.
+            </p>
+          </div>
+          <div class="panel how-step">
+            <span class="how-num" style="background: var(--block-a)">2</span>
+            <h3>Split final / non-final</h3>
+            <p>
+              The empty string already tells an accepting state from a rejecting
+              one.
+            </p>
+          </div>
+          <div class="panel how-step">
+            <span class="how-num" style="background: var(--block-b)">3</span>
+            <h3>Refine until stable</h3>
+            <p>
+              Split states whose transitions lead to different groups. Repeat
+              until nothing changes.
+            </p>
+          </div>
+          <div class="panel how-step">
+            <span class="how-num" style="background: var(--block-c)">4</span>
+            <h3>Merge equivalents</h3>
+            <p>
+              States left in the same group are equivalent and become one state.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= Stage 2: Edit & Validate ================= -->
+      <section id="stage-edit" class="stage" aria-label="Edit and validate">
+        <div class="stage-head">
+          <div>
+            <h1 class="stage-title">Edit &amp; Validate</h1>
+            <p class="stage-sub">
+              Draw on the canvas or fill in the table. Both stay in sync, and
+              problems are checked as you work.
+            </p>
+          </div>
+          <div class="stage-actions">
+            <span id="valid-pill" class="pill" role="status" aria-live="polite"
+              >Empty</span
+            >
+            <button id="btn-minimize" class="btn btn-primary" disabled>
+              Minimize →
+            </button>
+          </div>
+        </div>
+
+        <div id="review-bar" class="review-bar panel" hidden></div>
+        <div class="editor">
+          <div
+            id="toolbar"
+            class="toolbar panel"
+            role="toolbar"
+            aria-label="Editing tools"
+          ></div>
+          <div id="canvas-wrap" class="canvas-wrap panel">
+            <img id="photo-layer" class="photo-layer" alt="" hidden />
+            <div id="cy" aria-label="DFA canvas"></div>
+            <div id="canvas-hint" class="canvas-hint"></div>
+            <div id="canvas-empty" class="canvas-empty">
+              <svg
+                viewBox="0 0 120 70"
+                fill="none"
+                stroke="var(--accent)"
+                stroke-width="2.5"
+              >
+                <circle cx="25" cy="35" r="16" />
+                <circle cx="95" cy="35" r="16" />
+                <circle cx="95" cy="35" r="11" />
+                <path d="M42 35h33M70 30l6 5-6 5" stroke-linecap="round" />
+              </svg>
+              <h3>Your canvas is empty</h3>
+              <p>
+                Press <kbd>N</kbd> and click to add states, or
+                <button class="link-btn" data-open-samples>load a sample</button
+                >.
+              </p>
+            </div>
+            <div id="symbol-picker" class="popover panel" hidden></div>
+          </div>
+          <aside class="side">
+            <div id="inspector" class="panel inspector"></div>
+            <div id="issues" class="panel issues"></div>
+          </aside>
+        </div>
+
+        <div class="panel table-panel">
+          <div class="table-head">
+            <h2>Alphabet &amp; transition table</h2>
+            <p>
+              Each row is a state; each column a symbol. Pick the target state
+              from the list.
+            </p>
+          </div>
+          <div id="alphabet" class="alphabet"></div>
+          <div id="ttable" class="ttable-wrap"></div>
+        </div>
+        <input
+          type="file"
+          id="import-file"
+          accept=".json,application/json"
+          hidden
+        />
+      </section>
+
+      <!-- ================= Stage 3: Minimize ================= -->
+      <section id="stage-minimize" class="stage" aria-label="Minimize">
+        <div id="min-lock"></div>
+        <div id="min-player" hidden></div>
+      </section>
+
+      <!-- ================= Stage 4: Result ================= -->
+      <section id="stage-result" class="stage" aria-label="Result">
+        <div id="result-view"></div>
+      </section>
+    </main>
+
+    <script type="module" src="js/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,37 @@
+{
+  "name": "One accepting state",
+  "expected": {
+    "status": "already_minimal",
+    "minimal_states": 1,
+    "removed_unreachable": [],
+    "partition": [
+      [
+        "q0"
+      ]
+    ]
+  },
+  "alphabet": [
+    "a",
+    "b"
+  ],
+  "states": [
+    {
+      "id": "q0",
+      "label": "q0"
+    }
+  ],
+  "start": "q0",
+  "finals": [
+    "q0"
+  ],
+  "transitions": [
+    {
+      "from": "q0",
+      "to": "q0",
+      "symbols": [
+        "a",
+        "b"
+      ]
+    }
+  ]
+}

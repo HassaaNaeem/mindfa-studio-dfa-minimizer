@@ -1,0 +1,67 @@
+{
+  "name": "Medium · No two a's in a row (has a dead state)",
+  "expected": {
+    "status": "reduced",
+    "minimal_states": 3,
+    "removed_unreachable": [],
+    "partition": [["q0", "q2"], ["q1"], ["d"]]
+  },
+  "alphabet": ["a", "b"],
+  "states": [
+    {
+      "id": "q0",
+      "label": "q0"
+    },
+    {
+      "id": "q1",
+      "label": "q1"
+    },
+    {
+      "id": "q2",
+      "label": "q2"
+    },
+    {
+      "id": "d",
+      "label": "d"
+    }
+  ],
+  "start": "q0",
+  "finals": ["q0", "q1", "q2"],
+  "transitions": [
+    {
+      "from": "q0",
+      "to": "q1",
+      "symbols": ["a"]
+    },
+    {
+      "from": "q0",
+      "to": "q0",
+      "symbols": ["b"]
+    },
+    {
+      "from": "q1",
+      "to": "d",
+      "symbols": ["a"]
+    },
+    {
+      "from": "q1",
+      "to": "q2",
+      "symbols": ["b"]
+    },
+    {
+      "from": "q2",
+      "to": "q1",
+      "symbols": ["a"]
+    },
+    {
+      "from": "q2",
+      "to": "q0",
+      "symbols": ["b"]
+    },
+    {
+      "from": "d",
+      "to": "d",
+      "symbols": ["a", "b"]
+    }
+  ]
+}

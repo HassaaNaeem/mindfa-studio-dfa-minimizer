@@ -1,0 +1,75 @@
+{
+  "name": "Easy · Strings that end with a",
+  "expected": {
+    "status": "reduced",
+    "minimal_states": 2,
+    "removed_unreachable": [],
+    "partition": [
+      ["q0", "q2"],
+      ["q1", "q3"]
+    ]
+  },
+  "alphabet": ["a", "b"],
+  "states": [
+    {
+      "id": "q0",
+      "label": "q0"
+    },
+    {
+      "id": "q1",
+      "label": "q1"
+    },
+    {
+      "id": "q2",
+      "label": "q2"
+    },
+    {
+      "id": "q3",
+      "label": "q3"
+    }
+  ],
+  "start": "q0",
+  "finals": ["q1", "q3"],
+  "transitions": [
+    {
+      "from": "q0",
+      "to": "q1",
+      "symbols": ["a"]
+    },
+    {
+      "from": "q0",
+      "to": "q2",
+      "symbols": ["b"]
+    },
+    {
+      "from": "q1",
+      "to": "q3",
+      "symbols": ["a"]
+    },
+    {
+      "from": "q1",
+      "to": "q2",
+      "symbols": ["b"]
+    },
+    {
+      "from": "q2",
+      "to": "q1",
+      "symbols": ["a"]
+    },
+    {
+      "from": "q2",
+      "to": "q2",
+      "symbols": ["b"]
+    },
+    {
+      "from": "q3",
+      "to": "q3",
+      "symbols": ["a"]
+    },
+    {
+      "from": "q3",
+      "to": "q2",
+      "symbols": ["b"]
+    }
+  ]
+}

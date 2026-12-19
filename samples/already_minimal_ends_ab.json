@@ -1,0 +1,85 @@
+{
+  "name": "Strings ending in 'ab' (already minimal)",
+  "expected": {
+    "status": "already_minimal",
+    "minimal_states": 3,
+    "removed_unreachable": [],
+    "partition": [
+      [
+        "q0"
+      ],
+      [
+        "q1"
+      ],
+      [
+        "q2"
+      ]
+    ]
+  },
+  "alphabet": [
+    "a",
+    "b"
+  ],
+  "states": [
+    {
+      "id": "q0",
+      "label": "q0"
+    },
+    {
+      "id": "q1",
+      "label": "q1"
+    },
+    {
+      "id": "q2",
+      "label": "q2"
+    }
+  ],
+  "start": "q0",
+  "finals": [
+    "q2"
+  ],
+  "transitions": [
+    {
+      "from": "q0",
+      "to": "q1",
+      "symbols": [
+        "a"
+      ]
+    },
+    {
+      "from": "q0",
+      "to": "q0",
+      "symbols": [
+        "b"
+      ]
+    },
+    {
+      "from": "q1",
+      "to": "q1",
+      "symbols": [
+        "a"
+      ]
+    },
+    {
+      "from": "q1",
+      "to": "q2",
+      "symbols": [
+        "b"
+      ]
+    },
+    {
+      "from": "q2",
+      "to": "q1",
+      "symbols": [
+        "a"
+      ]
+    },
+    {
+      "from": "q2",
+      "to": "q0",
+      "symbols": [
+        "b"
+      ]
+    }
+  ]
+}

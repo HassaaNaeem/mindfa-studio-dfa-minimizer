@@ -1,0 +1,92 @@
+{
+  "name": "L = {a}, with two dead states that merge",
+  "expected": {
+    "status": "reduced",
+    "minimal_states": 3,
+    "removed_unreachable": [],
+    "partition": [
+      [
+        "q0"
+      ],
+      [
+        "q1"
+      ],
+      [
+        "d1",
+        "d2"
+      ]
+    ]
+  },
+  "alphabet": [
+    "a",
+    "b"
+  ],
+  "states": [
+    {
+      "id": "q0",
+      "label": "q0"
+    },
+    {
+      "id": "q1",
+      "label": "q1"
+    },
+    {
+      "id": "d1",
+      "label": "d1"
+    },
+    {
+      "id": "d2",
+      "label": "d2"
+    }
+  ],
+  "start": "q0",
+  "finals": [
+    "q1"
+  ],
+  "transitions": [
+    {
+      "from": "q0",
+      "to": "q1",
+      "symbols": [
+        "a"
+      ]
+    },
+    {
+      "from": "q0",
+      "to": "d1",
+      "symbols": [
+        "b"
+      ]
+    },
+    {
+      "from": "q1",
+      "to": "d2",
+      "symbols": [
+        "a"
+      ]
+    },
+    {
+      "from": "q1",
+      "to": "d1",
+      "symbols": [
+        "b"
+      ]
+    },
+    {
+      "from": "d1",
+      "to": "d2",
+      "symbols": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "from": "d2",
+      "to": "d1",
+      "symbols": [
+        "a",
+        "b"
+      ]
+    }
+  ]
+}

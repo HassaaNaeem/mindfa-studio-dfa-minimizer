@@ -1,0 +1,83 @@
+/* MinDFA Studio theme: clean, modern, clearly visible.
+   Every color, size and timing lives here; change the look in one place. */
+:root {
+  /* Surfaces & text */
+  --bg: #f6f7fb;
+  --bg-dot: #dfe3ee;
+  --surface: #ffffff;
+  --surface-2: #f1f3f9;
+  --border: #e3e6ef;
+  --text: #171a23;
+  --text-muted: #5d6475;
+  --text-faint: #6f7687; /* 4.6:1 on white (WCAG AA) */
+
+  /* Brand */
+  --accent: #4f46e5; /* indigo: actions, active state */
+  --accent-2: #0ea5e9; /* sky: gradient partner */
+  --accent-soft: #eef0ff;
+  --accent-ring: rgba(79, 70, 229, 0.18);
+  --gradient: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
+
+  /* Status */
+  --error: #dc2626;
+  --error-soft: #fef2f2;
+  --warning: #d97706;
+  --warning-soft: #fffbeb;
+  --warning-text: #92400e;
+  --info: #2563eb;
+  --info-soft: #eff6ff;
+  --success: #16a34a;
+  --success-soft: #f0fdf4;
+
+  /* Partition blocks: Okabe–Ito color-blind-safe palette (always paired with letter labels) */
+  --block-a: #e69f00;
+  --block-b: #56b4e9;
+  --block-c: #009e73;
+  --block-d: #f0e442;
+  --block-e: #0072b2;
+  --block-f: #d55e00;
+  --block-g: #cc79a7;
+  --block-h: #999999;
+
+  /* Diagram */
+  --state-fill: #ffffff;
+  --state-stroke: #2b3040;
+  --edge: #6b7385;
+  --dead: #c3c8d4;
+
+  /* Type */
+  --font:
+    "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-mono:
+    "JetBrains Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.875rem;
+  --fs-md: 1rem;
+  --fs-lg: 1.25rem;
+  --fs-xl: 1.75rem;
+  --fs-hero: clamp(2rem, 3.4vw, 2.9rem);
+
+  /* Spacing & shape */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-8: 32px;
+  --sp-10: 40px;
+  --sp-12: 48px;
+  --radius-sm: 8px;
+  --radius: 14px;
+  --radius-lg: 20px;
+  --shadow-sm: 0 1px 2px rgba(23, 26, 35, 0.06);
+  --shadow: 0 1px 2px rgba(23, 26, 35, 0.05), 0 8px 24px rgba(23, 26, 35, 0.06);
+  --shadow-lg:
+    0 2px 4px rgba(23, 26, 35, 0.06), 0 18px 40px rgba(23, 26, 35, 0.1);
+
+  /* Motion */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 180ms;
+  --dur: 450ms;
+  --dur-slow: 900ms;
+}

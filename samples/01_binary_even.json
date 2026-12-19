@@ -1,0 +1,58 @@
+{
+  "name": "Easy · Binary numbers that are even (end in 0)",
+  "expected": {
+    "status": "reduced",
+    "minimal_states": 2,
+    "removed_unreachable": [],
+    "partition": [["q0", "q2"], ["q1"]]
+  },
+  "alphabet": ["0", "1"],
+  "states": [
+    {
+      "id": "q0",
+      "label": "q0"
+    },
+    {
+      "id": "q1",
+      "label": "q1"
+    },
+    {
+      "id": "q2",
+      "label": "q2"
+    }
+  ],
+  "start": "q0",
+  "finals": ["q1"],
+  "transitions": [
+    {
+      "from": "q0",
+      "to": "q1",
+      "symbols": ["0"]
+    },
+    {
+      "from": "q0",
+      "to": "q2",
+      "symbols": ["1"]
+    },
+    {
+      "from": "q1",
+      "to": "q1",
+      "symbols": ["0"]
+    },
+    {
+      "from": "q1",
+      "to": "q2",
+      "symbols": ["1"]
+    },
+    {
+      "from": "q2",
+      "to": "q1",
+      "symbols": ["0"]
+    },
+    {
+      "from": "q2",
+      "to": "q2",
+      "symbols": ["1"]
+    }
+  ]
+}

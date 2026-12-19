@@ -1,0 +1,127 @@
+{
+  "name": "Landing-page animation: strings of length >= 2 (q5 unreachable)",
+  "expected": {
+    "status": "reduced",
+    "minimal_states": 3,
+    "removed_unreachable": [
+      "q5"
+    ],
+    "partition": [
+      [
+        "q0"
+      ],
+      [
+        "q1",
+        "q2"
+      ],
+      [
+        "q3",
+        "q4"
+      ]
+    ],
+    "named_partition": {
+      "A": [
+        "q3",
+        "q4"
+      ],
+      "B": [
+        "q1",
+        "q2"
+      ],
+      "C": [
+        "q0"
+      ]
+    }
+  },
+  "alphabet": [
+    "a",
+    "b"
+  ],
+  "states": [
+    {
+      "id": "q0",
+      "label": "q0"
+    },
+    {
+      "id": "q1",
+      "label": "q1"
+    },
+    {
+      "id": "q2",
+      "label": "q2"
+    },
+    {
+      "id": "q3",
+      "label": "q3"
+    },
+    {
+      "id": "q4",
+      "label": "q4"
+    },
+    {
+      "id": "q5",
+      "label": "q5"
+    }
+  ],
+  "start": "q0",
+  "finals": [
+    "q3",
+    "q4"
+  ],
+  "transitions": [
+    {
+      "from": "q0",
+      "to": "q1",
+      "symbols": [
+        "a"
+      ]
+    },
+    {
+      "from": "q0",
+      "to": "q2",
+      "symbols": [
+        "b"
+      ]
+    },
+    {
+      "from": "q1",
+      "to": "q3",
+      "symbols": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "from": "q2",
+      "to": "q4",
+      "symbols": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "from": "q3",
+      "to": "q3",
+      "symbols": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "from": "q4",
+      "to": "q4",
+      "symbols": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "from": "q5",
+      "to": "q0",
+      "symbols": [
+        "a",
+        "b"
+      ]
+    }
+  ]
+}

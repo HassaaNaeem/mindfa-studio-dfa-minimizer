@@ -1,0 +1,22 @@
+# MinDFA Studio: Python dependencies (all free / open source)
+# Install with:  pip install -r requirements.txt
+# Python 3.10 or newer is required.
+
+# --- Web server / API ---
+fastapi>=0.115
+uvicorn[standard]>=0.30
+python-multipart>=0.0.9      # needed for image uploads
+
+# --- Engine helpers ---
+networkx>=3.3                # reachability cross-checks
+
+# --- Image recognition (Phase 6) ---
+opencv-python-headless>=4.10
+numpy>=1.26
+Pillow>=10.0
+pytesseract>=0.3.10          # also needs the Tesseract program (see README)
+
+# --- Testing ---
+pytest>=8.0
+hypothesis>=6.100
+httpx>=0.27                  # used by FastAPI's TestClient
